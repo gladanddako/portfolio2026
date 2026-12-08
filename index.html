@@ -336,6 +336,11 @@
       background: var(--card-hover);
     }
 
+    .card[role="button"]:focus-visible {
+      outline: 3px solid var(--ink-light);
+      outline-offset: 4px;
+    }
+
     .card-inner {
       width: 100%;
       height: 100%;
@@ -497,7 +502,8 @@
       transition: opacity .3s, transform .3s var(--ease-out);
     }
 
-    .card:hover .view-hint {
+    .card:hover .view-hint,
+    .card:focus-visible .view-hint {
       opacity: 1;
       transform: scale(1);
     }
@@ -506,7 +512,7 @@
     .card-3 {
       grid-column: 1 / 2;
       grid-row: 2 / 3;
-      background: #2A3A4A;
+      background: #435562;
       min-height: 220px;
       position: relative;
     }
@@ -556,8 +562,53 @@
     .card-6 {
       grid-column: 3 / 5;
       grid-row: 3 / 4;
-      min-height: 200px;
+      min-height: 0;
+      aspect-ratio: 3 / 2;
       position: relative;
+      background: #F9F5EB;
+    }
+
+    .card-3:hover { background: #435562; }
+    .card-3 > .project-thumbnail {
+      position: absolute;
+      top: 18px;
+      left: 14px;
+      width: calc(100% - 28px);
+      height: calc(100% - 128px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-6 > .project-thumbnail {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-6:hover { background: #F9F5EB; }
+    .card-6 .card-work-meta {
+      right: auto;
+      width: 49%;
+      z-index: 1;
+      padding: 20px 0 22px 22px;
+      background: none;
+    }
+    .card-6 .work-title {
+      color: #2B2B2E;
+      font-size: clamp(24px, 2.4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+    .card-6 .work-cat {
+      color: #4B4B49;
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: -.02em;
+      word-break: keep-all;
+      text-transform: none;
     }
 
     /* Work cards shared style */
@@ -719,6 +770,7 @@
 
     .modal-img {
       width: 100%;
+      height: auto;
       border-radius: var(--r-md);
       display: block;
       box-shadow: 1px 2px 5px rgba(0,0,0,0.1);
@@ -735,6 +787,20 @@
       width: 100%;
       border-radius: var(--r-md);
       display: block;
+    }
+
+    .modal-projects { display: flex; flex-direction: column; gap: 48px; }
+    .modal-project-heading {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+    .modal-project-desc {
+      color: var(--ink-light);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
     }
     /* image placeholder inside modal */
     .modal-img-placeholder {
@@ -1106,22 +1172,9 @@
       .card-3 { grid-column: 1 / 3; grid-row: 2 / 4; }
       .card-4 { grid-column: 3 / 6; }
       .card-6 { grid-column: 6 / 9; }
-      .card-3 > img {
-        top: 24px !important;
-        left: 50% !important;
-        width: 86% !important;
-        height: calc(100% - 120px);
-        object-fit: contain;
-        transform: translateX(-50%) !important;
-      }
       .card-4 > img {
         top: 40% !important;
         width: 60% !important;
-      }
-      .card-6 > img {
-        top: 38% !important;
-        left: 55% !important;
-        width: 78% !important;
       }
     }
 
@@ -1145,16 +1198,10 @@
       .card-1 { grid-column: 1 / 3; grid-row: 1 / 2; }
       .card-2 { grid-column: 1 / 2; grid-row: 2 / 4; }
       .card-5 { grid-column: 2 / 3; grid-row: 2 / 3; min-height: 320px; }
-      .card-3 { grid-column: 2 / 3; grid-row: 3 / 4; min-height: 320px; }
-      .card-4 { grid-column: 1 / 2; grid-row: 4 / 5; min-height: 230px; }
-      .card-6 { grid-column: 2 / 3; grid-row: 4 / 5; min-height: 230px; }
-      .card-3 > img {
-        top: 18px !important; left: 50% !important;
-        width: 82% !important; height: calc(100% - 105px);
-        object-fit: contain; transform: translateX(-50%) !important;
-      }
+      .card-3 { grid-column: 1 / 2; grid-row: 4 / 5; min-height: 320px; }
+      .card-4 { grid-column: 2 / 3; grid-row: 4 / 5; min-height: 230px; }
+      .card-6 { grid-column: 2 / 3; grid-row: 3 / 4; }
       .card-4 > img { top: 36% !important; width: 64% !important; }
-      .card-6 > img { top: 35% !important; left: 52% !important; width: 83% !important; }
     }
 
     @media (max-width: 680px) {
@@ -1174,20 +1221,9 @@
         gap: 10px;
       }
 
-      .card-3 img {
-        top: 43% !important;
-        width: 55% !important;
-      }
-
       .card-4 img {
        top: 43% !important;
        width: 67% !important;
-      }
-
-      .card-6 img {
-        left: 50% !important;
-        top: 45% !important;
-        width: 77% !important;
       }
 
 
@@ -1207,7 +1243,9 @@
         grid-row: auto !important;
       }
 
-      .card-2, .card-3, .card-4,.card-5, .card-6 { min-height: 260px; }
+      .card-2, .card-3, .card-4,.card-5 { min-height: 260px; }
+      .card-6 { min-height: 0; }
+      .card-6 .card-work-meta { padding: 16px 0 18px 18px; }
 
       /* 모바일: 모달 overlay 여백 최소화 → 거의 풀스크린 */
       .modal-overlay, #modal1Overlay { padding: 10px; }
@@ -1272,6 +1310,7 @@
           <span class="chip">Commerce UX</span>
           <span class="chip">Art Direction</span>
           <span class="chip">Visual Solution</span>
+          <span class="chip">Generative AI</span>
         </div>
         <div class="card-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
           <span class="view-hint">
@@ -1309,12 +1348,27 @@
         </div>
       </article>
 
-      <!-- Card 3 -->
-      <article class="card card-3" data-index="2" onclick="openModal(2)">
-        <img src="./images/web_mu_02.webp" alt="Toy Packaging" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:70%;">
+      <!-- Card 6: Modeuss, immediately after OFFIRE on mobile -->
+      <article class="card card-6" data-index="5" role="button" tabindex="0" aria-haspopup="dialog" aria-label="모두쓰 — 바이브 코딩으로 만든 가족 기록 앱" onclick="openModal(5, this)">
+        <img class="project-thumbnail" src="./images/modeuss-thumbnail.webp" alt="모두쓰 가족 기록 앱 화면" loading="lazy">
         <div class="card-work-meta">
-          <p class="work-title">Toy Packaging</p>
-          <p class="work-cat">헬로카봇, 티티체리, 소피루비 패키지 디자인</p>
+          <p class="work-title">모두쓰</p>
+          <p class="work-cat">바이브 코딩으로 만든<br>가족 기록 앱</p>
+        </div>
+        <div class="card-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <span class="view-hint">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 7h4M7 5l2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            View Project
+          </span>
+        </div>
+      </article>
+
+      <!-- Card 3: Toy and clay packaging -->
+      <article class="card card-3" data-index="2" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Toy &amp; Clay Packaging — 완구·클레이 패키지 디자인" onclick="openModal(2, this)">
+        <img class="project-thumbnail" src="./images/toy-clay-thumbnail.webp" alt="완구와 클레이 패키지 디자인" loading="lazy">
+        <div class="card-work-meta">
+          <p class="work-title">Toy &amp; Clay Packaging</p>
+          <p class="work-cat">완구부터 미니어처 클레이까지, 패키지 디자인</p>
         </div>
         <div class="card-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
           <span class="view-hint">
@@ -1333,21 +1387,6 @@
         </div>
         <div class="card-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
           <span class="view-hint" style="color:#33383D;background:rgba(255,255,255,1);">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 7h4M7 5l2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            View Project
-          </span>
-        </div>
-      </article>
-
-      <!-- Card 6 -->
-      <article class="card card-6" data-index="5" onclick="openModal(5)">
-        <img src="./images/web_mu_04.webp" alt="Package Design Archive" style="position:absolute; top:35%; left:60%; transform:translate(-50%,-50%); width:70%;">
-        <div class="card-work-meta light">
-          <p class="work-title dark">Clay Packaging</p>
-          <p class="work-cat dark">기획부터 진행한 미니어쳐 시리즈</p>
-        </div>
-        <div class="card-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-          <span class="view-hint">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 7h4M7 5l2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             View Project
           </span>
@@ -1388,7 +1427,7 @@
 
   <!-- ── IMAGE MODAL — cards 2~6용 ──────────────────── -->
   <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
-    <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-close">
         <button onclick="closeModal()" aria-label="닫기">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -1428,9 +1467,20 @@
         imgs: ['./images/port/cinc01.webp','./images/port/cinc02.webp','./images/port/cinc03.webp','./images/port/cinc04.webp','./images/port/cinc05.webp','./images/port/cinc06.webp']   // ← 이미지 배열: ['./images/cinc_01.jpg', './images/cinc_02.jpg', ...]
       },
       {
-        cat: 'Toy Packaging',
-        title: 'Project CHOIROCK',
-        imgs: ['./images/port/06.webp','./images/port/07.webp','./images/port/08.webp','./images/port/09.webp','./images/port/10.webp','./images/port/11.webp','./images/port/12.webp','./images/port/13.webp']
+        cat: 'Toy & Clay Packaging',
+        title: '완구·클레이 패키지 디자인',
+        sections: [
+          {
+            title: 'CHOIROCK · 완구 패키지',
+            desc: '헬로카봇, 티티체리, 소피루비 패키지 디자인',
+            imgs: ['./images/port/06.webp','./images/port/07.webp','./images/port/08.webp','./images/port/09.webp','./images/port/10.webp','./images/port/11.webp','./images/port/12.webp','./images/port/13.webp']
+          },
+          {
+            title: 'DONERLAND · 클레이 미니어처 시리즈',
+            desc: '기획부터 진행한 클레이 패키지 디자인',
+            imgs: ['./images/port/15.webp','./images/port/16.webp','./images/port/17.webp','./images/port/18.webp']
+          }
+        ]
       },
       {
         cat: 'Package Design Archive',
@@ -1450,27 +1500,38 @@
         ]
       },
       {
-        cat: 'Clay Packaging',
-        title: 'Project DONERLAND',
-        imgs: ['./images/port/15.webp','./images/port/16.webp','./images/port/17.webp','./images/port/18.webp']
+        cat: '모두쓰 · Family Record App',
+        title: '바이브 코딩으로 만든 가족 기록 앱',
+        imageWidth: 2800,
+        imageHeight: 1980,
+        imageAlts: ['기획 의도', '이름과 로고', '구성원별 홈 화면', '일정·가계부·목표', '종이 질감과 테마', 'Claude 초기 화면', 'Figma MCP 디자인', '가계부 입력 개선', '바이브 코딩 회고'],
+        imgs: Array.from({ length: 9 }, (_, i) => `./images/port/modeuss-${String(i + 1).padStart(2, '0')}.webp`)
       }
     ];
 
     const overlay = document.getElementById('modalOverlay');
     const modal   = document.getElementById('modal');
-    function openModal(index) {
+    let modalTrigger = null;
+    function openModal(index, trigger = document.activeElement) {
       const d = modalData[index];
+      if (!d) return;
+      modalTrigger = trigger;
       document.getElementById('modalCat').textContent   = d.cat;
       document.getElementById('modalTitle').textContent = d.title;
 
       const wrap = document.getElementById('modalImgWrap');
 
-      if (d.imgs && d.imgs.length > 0) {
+      if (d.sections || (d.imgs && d.imgs.length > 0)) {
         wrap.className = '';
-        wrap.innerHTML = `
-          <div class="modal-imgs">
-            ${d.imgs.map(src => `<img class="modal-img" src="${src}" alt="${d.title}">`).join('')}
-          </div>`;
+        const sections = d.sections || [{ imgs: d.imgs, width: d.imageWidth, height: d.imageHeight, alts: d.imageAlts }];
+        wrap.innerHTML = `<div class="modal-projects">${sections.map(section => `
+          <section>
+            ${section.title ? `<h3 class="modal-project-heading">${section.title}</h3>` : ''}
+            ${section.desc ? `<p class="modal-project-desc">${section.desc}</p>` : ''}
+            <div class="modal-imgs">
+              ${section.imgs.map((src, i) => `<img class="modal-img" src="${src}" alt="${section.alts ? `모두쓰 ${i + 1}. ${section.alts[i]}` : `${section.title || d.title} ${i + 1}페이지`}" ${section.width ? `width="${section.width}" height="${section.height}" loading="lazy"` : ''} decoding="async">`).join('')}
+            </div>
+          </section>`).join('')}</div>`;
       } else {
         wrap.className = 'modal-img-placeholder';
         wrap.innerHTML = `
@@ -1485,13 +1546,17 @@
       modal.scrollTop = 0;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      modal.querySelector('.modal-close button').focus({ preventScroll: true });
     }
 
 
 
     function closeModal() {
+      if (!overlay.classList.contains('open')) return;
       overlay.classList.remove('open');
       document.body.style.overflow = '';
+      if (modalTrigger instanceof HTMLElement) modalTrigger.focus({ preventScroll: true });
+      modalTrigger = null;
     }
 
     function handleOverlayClick(e) {
@@ -1516,6 +1581,16 @@
     }
 
     document.addEventListener('keydown', e => {
+      if (overlay.classList.contains('open') && e.key === 'Tab') {
+        e.preventDefault();
+        modal.querySelector('.modal-close button').focus();
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card[role="button"]')) {
+        e.preventDefault();
+        e.target.click();
+        return;
+      }
       if (e.key === 'Escape') {
         closeModal();
         closeModal1();
