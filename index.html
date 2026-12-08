@@ -565,7 +565,7 @@
       min-height: 0;
       aspect-ratio: 3 / 2;
       position: relative;
-      background: #F9F5EB;
+      background: #d4d5d2;
     }
 
     .card-3:hover { background: #2A3A4A; }
@@ -589,12 +589,12 @@
       display: block;
     }
 
-    .card-6:hover { background: #F9F5EB; }
+    .card-6:hover { background: #d4d5d2; }
     .card-6 .card-work-meta {
-      right: auto;
-      width: 49%;
+      right: 0;
+      width: 100%;
       z-index: 1;
-      padding: 20px 0 22px 22px;
+      padding: 20px 22px 22px;
       background: none;
     }
     .card-6 .work-title {
@@ -609,6 +609,7 @@
       line-height: 1.6;
       letter-spacing: -.02em;
       word-break: keep-all;
+      white-space: nowrap;
       text-transform: none;
     }
 
@@ -1258,7 +1259,7 @@
         transform: translate(-50%, -50%);
       }
       .card-6 { min-height: 0; }
-      .card-6 .card-work-meta { padding: 16px 0 18px 18px; }
+      .card-6 .card-work-meta { padding: 16px 18px 18px; }
 
       /* 모바일: 모달 overlay 여백 최소화 → 거의 풀스크린 */
       .modal-overlay, #modal1Overlay { padding: 10px; }
@@ -1272,6 +1273,10 @@
         padding: 32px 24px;
         text-align: center;
       }
+    }
+    @media (max-width: 360px) {
+      .card-6 .card-work-meta { padding: 16px 14px 10px; }
+      .card-6 .work-cat { font-size: 11px; }
     }
   </style>
 </head>
@@ -1363,10 +1368,10 @@
 
       <!-- Card 6: Modeuss, immediately after OFFIRE on mobile -->
       <article class="card card-6" data-index="5" role="button" tabindex="0" aria-haspopup="dialog" aria-label="모두쓰 — 바이브 코딩으로 만든 가족 기록 앱" onclick="openModal(5, this)">
-        <img class="project-thumbnail" src="./images/modeuss-thumbnail.webp" alt="모두쓰 가족 기록 앱 화면" loading="lazy">
+        <img class="project-thumbnail" src="./images/modeuss-thumbnail.webp?v=desk-3" alt="책상 위 휴대폰에 열린 모두쓰 홈 화면" loading="lazy">
         <div class="card-work-meta">
           <p class="work-title">모두쓰</p>
-          <p class="work-cat">바이브 코딩으로 만든<br>가족 기록 앱</p>
+          <p class="work-cat">바이브 코딩으로 만든 가족 기록 앱</p>
         </div>
         <div class="card-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
           <span class="view-hint">
