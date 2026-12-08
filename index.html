@@ -512,7 +512,7 @@
     .card-3 {
       grid-column: 1 / 2;
       grid-row: 2 / 3;
-      background: #435562;
+      background: #2A3A4A;
       min-height: 220px;
       position: relative;
     }
@@ -568,13 +568,14 @@
       background: #F9F5EB;
     }
 
-    .card-3:hover { background: #435562; }
+    .card-3:hover { background: #2A3A4A; }
     .card-3 > .project-thumbnail {
       position: absolute;
-      top: 18px;
-      left: 14px;
-      width: calc(100% - 28px);
-      height: calc(100% - 128px);
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86%;
+      height: calc(100% - 120px);
       object-fit: contain;
       display: block;
     }
@@ -1199,6 +1200,11 @@
       .card-2 { grid-column: 1 / 2; grid-row: 2 / 4; }
       .card-5 { grid-column: 2 / 3; grid-row: 2 / 3; min-height: 320px; }
       .card-3 { grid-column: 1 / 2; grid-row: 4 / 5; min-height: 320px; }
+      .card-3 > .project-thumbnail {
+        top: 18px;
+        width: 82%;
+        height: calc(100% - 105px);
+      }
       .card-4 { grid-column: 2 / 3; grid-row: 4 / 5; min-height: 230px; }
       .card-6 { grid-column: 2 / 3; grid-row: 3 / 4; }
       .card-4 > img { top: 36% !important; width: 64% !important; }
@@ -1244,6 +1250,13 @@
       }
 
       .card-2, .card-3, .card-4,.card-5 { min-height: 260px; }
+      .card-3 > .project-thumbnail {
+        top: 43%;
+        width: 55%;
+        height: auto;
+        max-height: 80%;
+        transform: translate(-50%, -50%);
+      }
       .card-6 { min-height: 0; }
       .card-6 .card-work-meta { padding: 16px 0 18px 18px; }
 
@@ -1365,7 +1378,7 @@
 
       <!-- Card 3: Toy and clay packaging -->
       <article class="card card-3" data-index="2" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Toy &amp; Clay Packaging — 완구·클레이 패키지 디자인" onclick="openModal(2, this)">
-        <img class="project-thumbnail" src="./images/toy-clay-thumbnail.webp" alt="완구와 클레이 패키지 디자인" loading="lazy">
+        <img class="project-thumbnail" src="./images/web_mu_02.webp" alt="헬로카봇 완구 패키지" loading="lazy">
         <div class="card-work-meta">
           <p class="work-title">Toy &amp; Clay Packaging</p>
           <p class="work-cat">완구부터 미니어처 클레이까지, 패키지 디자인</p>
